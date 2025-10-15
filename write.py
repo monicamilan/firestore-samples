@@ -1,6 +1,7 @@
 import uuid
 
 from google.cloud.firestore import Client, CollectionReference # type: ignore
+from langchain_core.messages import AnyMessage
 
 from schemas import MessageWithMetadata, Feedback
 
@@ -20,7 +21,7 @@ class WriteToFirestore:
         """
         self._client = Client(database=database)
 
-    def store_messages(self, session_id: str, user_id: str, messages: list[str]) -> None:
+    def store_messages(self, session_id: str, user_id: str, messages: list[AnyMessage]) -> None:
         """ Stores a series of messages.
 
         Args:
@@ -28,7 +29,6 @@ class WriteToFirestore:
             user_id: Id of a user.
             messages: List of messages.
         """
-
         for message in messages:
             if not message.id:
                 message.id = str(uuid.uuid4())
